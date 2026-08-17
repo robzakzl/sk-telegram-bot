@@ -36,12 +36,14 @@ func SendMealDistributionEnrolmentPoll() error {
 		fmt.Println("Error while initializing the tele bot: ", err)
 		return err
 	}
+	fmt.Println("Initialized the tele bot")
 
 	weeklyPolls, err := generateMealDistributionTelegramPoll()
 	if err != nil {
 		fmt.Println("Error while generating the poll: ", err)
 		return err
 	}
+	fmt.Println("Generated the polls")
 
 	for i, poll := range weeklyPolls {
 		solidarKitchenChat := tele.Chat{ID: -1002011462579} //ID of the SK Terenci chat
@@ -121,7 +123,7 @@ func getThisWednesday(today time.Time) time.Time {
 
 	numberOfDaysBetweenTodayAndWednesday := time.Wednesday - todayAtMidnight.Weekday()
 	nextWednesday := today.AddDate(0, 0, int(numberOfDaysBetweenTodayAndWednesday))
-	
+
 	return nextWednesday
 }
 
