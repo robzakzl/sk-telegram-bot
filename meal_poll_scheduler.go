@@ -2,36 +2,16 @@ package main
 
 import (
 	"fmt"
-	"os"
 	"strconv"
 	"time"
 
 	tele "gopkg.in/telebot.v4"
 )
 
-// Provided by the Yandex Cloud trigger that calls the cloud function
-type CloudTriggerPayload struct {
-	EventMetadata struct {
-		EventID   string    `json:"event_id"`
-		EventType string    `json:"event_type"`
-		CreatedAt time.Time `json:"created_at"`
-		CloudID   string    `json:"cloud_id"`
-		FolderID  string    `json:"folder_id"`
-	} `json:"event_metadata"`
-	Details struct {
-		TriggerID string `json:"trigger_id"`
-		Payload   string `json:"payload"`
-	} `json:"details"`
-}
-
 func SendMealDistributionEnrolmentPoll() error {
 	fmt.Println("Starting the meal distribution poll generations")
-	pref := tele.Settings{
-		Token:   os.Getenv("SK_TELEGRAM_BOT_TOKEN"),
-		Verbose: true,
-	}
 
-	bot, err := tele.NewBot(pref)
+	bot, err := makeBot()
 	if err != nil {
 		fmt.Println("Error while initializing the tele bot: ", err)
 		return err

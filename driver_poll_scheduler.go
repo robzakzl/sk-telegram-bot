@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"os"
 	"strconv"
 	"time"
 
@@ -10,12 +9,7 @@ import (
 )
 
 func SendDriverEnrolmentPoll() error {
-	pref := tele.Settings{
-		Token:   os.Getenv("SK_TELEGRAM_BOT_TOKEN"),
-		Verbose: true,
-	}
-
-	bot, err := tele.NewBot(pref)
+	bot, err := makeBot()
 	if err != nil {
 		fmt.Println(err)
 		return err
