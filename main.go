@@ -8,10 +8,20 @@ import (
 	tele "gopkg.in/telebot.v4"
 )
 
-func main() {}
+func main() {
+	// err := SendMealDistributionEnrolmentPoll()
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
+	// err = SendDriverEnrolmentPoll()
+	// if err != nil {
+	// 	fmt.Println(err)
+	// }
+}
 
 func YandexCFHandler(ctx context.Context, request []byte) ([]byte, error) {
 	//Checking if the payload is provided by the cloud trigger
+
 	requestBody := CloudTriggerPayload{}
 	err := json.Unmarshal(request, &requestBody)
 	if err == nil {
