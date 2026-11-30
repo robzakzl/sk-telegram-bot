@@ -9,6 +9,7 @@ import (
 )
 
 func SendDriverEnrolmentPoll() error {
+	fmt.Println("Starting to send the driver's poll")
 	bot, err := makeBot()
 	if err != nil {
 		fmt.Println(err)
@@ -43,9 +44,11 @@ func SendDriverEnrolmentPoll() error {
 	solidarDriversChat := tele.Chat{ID: -1001721324233} //ID of the SK Vozaci chat
 	message, err := poll.Send(bot, &solidarDriversChat, &tele.SendOptions{})
 	if err != nil {
+		fmt.Print("Error while sending the driver's poll: ")
 		fmt.Println(err)
 	}
 	if message != nil {
+		fmt.Print("Telegram's response to the driver's poll sending: ")
 		fmt.Println(message)
 	}
 

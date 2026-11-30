@@ -35,7 +35,7 @@ func YandexCFHandler(ctx context.Context, request []byte) ([]byte, error) {
 	var update tele.Update
 	err = json.Unmarshal(request, &update)
 	if err == nil {
-		fmt.Println("This is a Telegram update") //This is where Telegram upates will be processed
+		fmt.Println("This is a Telegram update, not logging it") //This is where Telegram upates will be processed
 	} else {
 		fmt.Println("Not a Telegram update")
 	}
@@ -52,14 +52,15 @@ func YandexCFHandler(ctx context.Context, request []byte) ([]byte, error) {
 }
 
 func cloudTriggerHandler(payload CloudTriggerPayload) {
-	fmt.Println("Starting to process the trigger payload")
 	switch payload.Details.Payload {
 	case "generateSKMealDistributionPolls":
+		fmt.Println("Processing the meal distribution poll request")
 		err := SendMealDistributionEnrolmentPoll()
 		if err != nil {
 			fmt.Println("An error has occurred while attempting to send the meal distribution poll: ", err)
 		}
 	case "generateDriversPolls":
+		fmt.Println("Processing the driver's poll request")
 		err := SendDriverEnrolmentPoll()
 		if err != nil {
 			fmt.Println("An error occurred while attempting to send the next drivers' poll: ", err)
